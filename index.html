@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fer | Formación en Ventas y Mentoría Directiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#dc2626',
+                            600: '#b91c1c',
+                            700: '#991b1b',
+                            800: '#7f1d1d',
+                            900: '#450a0a',
+                        },
+                        dark: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); }
+        .service-card { transition: all 0.3s ease; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(220, 38, 38, 0.05), 0 10px 10px -5px rgba(220, 38, 38, 0.02); }
+        .modal { display: none; }
+        .modal.active { display: flex; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold text-dark tracking-tighter">Fernando Morillo<span class="text-primary-500">.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#sobre-mi" class="text-gray-600 hover:text-primary-500 transition-colors font-medium">Sobre Mí</a>
+                    <a href="#servicios" class="text-gray-600 hover:text-primary-500 transition-colors font-medium">Servicios</a>
+                    <a href="#contacto" class="text-gray-600 hover:text-primary-500 transition-colors font-medium">Contacto</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary-500 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#sobre-mi" class="block px-3 py-2 text-gray-600 hover:text-primary-500 font-medium">Sobre Mí</a>
+                <a href="#servicios" class="block px-3 py-2 text-gray-600 hover:text-primary-500 font-medium">Servicios</a>
+                <a href="#contacto" class="block px-3 py-2 text-gray-600 hover:text-primary-500 font-medium">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero-gradient text-dark pt-32 pb-20 lg:pt-48 lg:pb-32 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Impulsa tus ventas. <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-500">Lidera tu sector.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl">
+                        Combino ingenieria con cierre de ventas para transformar tu negocio por completo.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#servicios" class="bg-primary-500 text-white text-center px-8 py-3 rounded-full hover:bg-primary-600 transition-all font-semibold shadow-lg shadow-primary-500/20">Descubre cómo te ayudo</a>
+                    </div>
+                </div>
+                <div class="hidden lg:block relative">
+                    <div class="relative w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://i.postimg.cc/qq3NcnJW/image.png" alt="Retrato de Fer" class="w-full h-full object-cover object-top">
+                        <div class="absolute inset-0 bg-primary-500/10 mix-blend-multiply"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Conoce a Fer</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 space-y-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-dark mb-2 flex items-center">
+                            <span class="w-1.5 h-6 bg-primary-500 rounded-full mr-3"></span>
+                            Mentalidad Analítica e Ingeniería
+                        </h3>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Mi trayectoria no es la típica de un formador en ventas. Comencé mi carrera con un sólido <strong class="text-dark font-semibold">Background en Ingeniería Electrónica y Automática</strong>, lo que me dotó de una mentalidad analítica, orientada a procesos y resolución de problemas complejos.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-dark mb-2 flex items-center">
+                            <span class="w-1.5 h-6 bg-primary-500 rounded-full mr-3"></span>
+                            Estrategia de Crecimiento y Escalabilidad
+                        </h3>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Después me gradué en marketing. Una vez descubrí el potencial de las ventas online, fue el inicio como fundador de mi nueva empresa, en la que ayudo a profesionales independientes y negocios a escalar sus ventas uno a uno.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-dark mb-2 flex items-center">
+                            <span class="w-1.5 h-6 bg-primary-500 rounded-full mr-3"></span>
+                            Negocios Reales en Primera Persona
+                        </h3>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Como emprendedor, he estado en las trincheras. Soy <strong class="text-dark font-semibold">Fundador de dos empresas exitosas</strong>: una empresa de Desarrollo de SaaS y una Agencia de Marketing. Conozco de primera mano los desafíos de crear un equipo, liderar proyectos y, sobre todo, vender.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 grid grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 text-center hover:border-primary-200 transition-colors flex flex-col justify-center h-full">
+                        <i class="fas fa-microchip text-4xl text-primary-500 mb-4"></i>
+                        <h3 class="font-bold text-dark mb-2">Ingeniería</h3>
+                        <p class="text-sm text-gray-500">Electrónica y Automática. Visión analítica.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 text-center hover:border-primary-200 transition-colors flex flex-col justify-center h-full mt-8 md:mt-0">
+                        <i class="fas fa-bullhorn text-4xl text-primary-500 mb-4"></i>
+                        <h3 class="font-bold text-dark mb-2">Marketing</h3>
+                        <p class="text-sm text-gray-500">Estrategia y posicionamiento.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 text-center hover:border-primary-200 transition-colors flex flex-col justify-center h-full">
+                        <i class="fas fa-rocket text-4xl text-primary-500 mb-4"></i>
+                        <h3 class="font-bold text-dark mb-2">Emprendedor</h3>
+                        <p class="text-sm text-gray-500">Fundador SaaS y Agencia de Marketing.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 text-center hover:border-primary-200 transition-colors flex flex-col justify-center h-full mt-8 md:mt-0">
+                        <i class="fas fa-chalkboard-teacher text-4xl text-primary-500 mb-4"></i>
+                        <h3 class="font-bold text-dark mb-2">Formador</h3>
+                        <p class="text-sm text-gray-500">Ventas, Liderazgo y Metodología GROW.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Áreas de Especialización</h2>
+                <div class="w-24 h-1 bg-primary-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Programas diseñados para transformar el rendimiento comercial y directivo de tu equipo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 flex flex-col h-full">
+                    <div class="w-14 h-14 bg-primary-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-dollar-sign text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Formaciones de ventas</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        Entrenamiento práctico y directo basado en sistemas y procesos combinados con psicología de ventas.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Técnicas de cierre</li>
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Gestión de objeciones</li>
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Prospecting efectivo</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-primary-500 text-white text-xs font-bold px-4 py-1.5 rounded-bl-lg tracking-wider uppercase">Más Demandado</div>
+                    <div class="w-14 h-14 bg-primary-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-sitemap text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Mentorías para Organización y Habilidades Directivas</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        Asesoramiento para líderes y mandos intermedios. Aprende a estructurar equipos, definir KPIs y mejorar la toma de decisiones.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Estructuración de procesos</li>
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Liderazgo de equipos técnicos/comerciales</li>
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Productividad ejecutiva</li>
+                    </ul>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm border border-gray-100 flex flex-col h-full">
+                    <div class="w-14 h-14 bg-primary-50 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-2xl text-primary-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Coaching Motivacional y Metodología GROW</h3>
+                    <p class="text-gray-600 mb-6 flex-grow">
+                        Acompañamiento personalizado para alcanzar objetivos específicos utilizando el reconocido modelo GROW (Goal, Reality, Options, Will).
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Desbloqueo de potencial</li>
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Definición clara de metas</li>
+                        <li><i class="fas fa-check text-primary-500 mr-2"></i>Planes de acción sostenibles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-900 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold text-white mb-6">Hablemos</h2>
+                    <p class="text-gray-400 mb-8">¿Listo para escalar tus ventas? Escríbeme y empecemos a trabajar.</p>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Nombre</label>
+                            <input type="text" id="name" required class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Mensaje</label>
+                            <textarea id="message" required rows="4" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary-500 text-white font-bold py-4 rounded-xl hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/20 flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp text-xl"></i> Enviar mensaje por WhatsApp
+                        </button>
+                    </form>
+                </div>
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-500 rounded-full blur-3xl opacity-20"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <span class="text-2xl font-bold text-white tracking-tighter mb-4 block">Fernando Morillo<span class="text-primary-500">.</span></span>
+                    <p class="text-sm max-w-xs">Transformando el conocimiento técnico y de marketing en resultados de ventas tangibles.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#sobre-mi" class="hover:text-primary-400 transition-colors">Sobre Mí</a></li>
+                        <li><a href="#servicios" class="hover:text-primary-400 transition-colors">Servicios</a></li>
+                        <li><a href="#contacto" class="hover:text-primary-400 transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Más sobre mi</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/fernando-morillo-aparicio/" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-500 hover:text-white transition-all"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Fernando Morillo. Todos los derechos reservados.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <button onclick="openModal('modal-aviso')" class="hover:text-white transition-colors">Aviso Legal</button>
+                    <button onclick="openModal('modal-privacidad')" class="hover:text-white transition-colors">Política de Privacidad</button>
+                    <button onclick="openModal('modal-cookies')" class="hover:text-white transition-colors">Política de Cookies</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-aviso" class="modal fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-y-auto shadow-2xl relative text-left">
+            <button onclick="closeModal('modal-aviso')" class="absolute top-4 right-4 text-gray-500 hover:text-dark">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="p-8">
+                <h2 class="text-2xl font-bold text-dark mb-6">Aviso Legal</h2>
+                <div class="prose prose-sm text-gray-600 space-y-4">
+                    <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos:</p>
+                    <h3 class="font-bold text-dark mt-4">1. Datos Identificativos</h3>
+                    <p>El titular de esta página web es Fernando Morillo, con DNI: 73439850E y domicilio a efectos de notificaciones en: C/ Monasterio de Nuestra Señora de los Ángeles 3. Correo electrónico de contacto: fernandomorilloparicio@gmail.com.</p>
+                    <h3 class="font-bold text-dark mt-4">2. Usuarios</h3>
+                    <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas.</p>
+                    <h3 class="font-bold text-dark mt-4">3. Uso del Portal</h3>
+                    <p>El usuario asume la responsabilidad del uso del portal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-privacidad" class="modal fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-y-auto shadow-2xl relative text-left">
+            <button onclick="closeModal('modal-privacidad')" class="absolute top-4 right-4 text-gray-500 hover:text-dark">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="p-8">
+                <h2 class="text-2xl font-bold text-dark mb-6">Política de Privacidad</h2>
+                <div class="prose prose-sm text-gray-600 space-y-4">
+                    <p>De conformidad con lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), te informamos de lo siguiente:</p>
+                    <h3 class="font-bold text-dark mt-4">1. Responsable del Tratamiento</h3>
+                    <p>Fernando Morillo, con DNI: 73439850E y domicilio en: C/ Monasterio de Nuestra Señora de los Ángeles 3.</p>
+                    <h3 class="font-bold text-dark mt-4">2. Finalidad</h3>
+                    <p>Gestionar las solicitudes de información, contacto y prestación de los servicios ofrecidos en la web (formación, mentoría, coaching).</p>
+                    <h3 class="font-bold text-dark mt-4">3. Derechos</h3>
+                    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad enviando un email a fernandomorilloparicio@gmail.com.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cookies" class="modal fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-y-auto shadow-2xl relative text-left">
+            <button onclick="closeModal('modal-cookies')" class="absolute top-4 right-4 text-gray-500 hover:text-dark">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="p-8">
+                <h2 class="text-2xl font-bold text-dark mb-6">Política de Cookies</h2>
+                <div class="prose prose-sm text-gray-600 space-y-4">
+                    <p>Esta página web utiliza cookies para mejorar la experiencia del usuario y ofrecer contenidos personalizados.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // WhatsApp Form Logic
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            const phoneNumber = '34601173689'; 
+            
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent('Hola Fernando, soy ' + name + '. ' + message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
